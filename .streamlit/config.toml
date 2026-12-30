@@ -1,6 +1,24 @@
 [theme]
 base = "light"
 primaryColor = "#257de0"
+backgroundColor = "#f4f7fb"
+secondaryBackgroundColor = "#e9eff7"
+textColor = "#14233b"
+borderColor = "#dbe3ee"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+metricValueFontSize = "1.7rem"
+metricValueFontWeight = 700
+
+[theme.sidebar]
+backgroundColor = "#10213d"
+secondaryBackgroundColor = "#1d3358"
+textColor = "#e8eef8"
+borderColor = "#34507c"
+primaryColor = "#5ba4f5"
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

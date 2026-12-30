@@ -14,9 +14,9 @@ totals = dp.appliance_totals(data)
 top = totals.iloc[0]
 share = top["energy_kwh"] / totals["energy_kwh"].sum() if totals["energy_kwh"].sum() else 0
 cols = st.columns(3)
-cols[0].metric("Highest energy user", top["appliance_name"])
-cols[1].metric("Its energy", f"{top['energy_kwh']:,.2f} kWh")
-cols[2].metric("Its share of the selected appliances", f"{share:.1%}")
+cols[0].metric("Highest energy user", top["appliance_name"], border=True, icon=":material/trending_up:")
+cols[1].metric("Its energy", f"{top['energy_kwh']:,.2f} kWh", border=True, icon=":material/bolt:")
+cols[2].metric("Its share of the selected appliances", f"{share:.1%}", border=True, icon=":material/pie_chart:")
 
 left, right = st.columns(2)
 with left:

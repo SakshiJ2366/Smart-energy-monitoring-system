@@ -67,6 +67,8 @@ Do not add the savings together, because some overlap.
 | Alerts | Unusual use, with severity and advice |
 | Energy-Saving Tips | Suggestions and possible savings |
 | Bill Calculator | The original calculator: type any values |
+| Bill Receipt | The estimated bill laid out like a printed bill, with a download button |
+| Project Learning | The goal, results, skills learned and interview questions |
 
 Changing the rate on the bill page affects only that page. **Save as the household rate** also uses it for future readings. Costs already stored keep their old rate.
 

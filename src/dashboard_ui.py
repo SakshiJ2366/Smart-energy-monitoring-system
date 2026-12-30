@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src import config
 from src import database as db
 
 BLUE, ORANGE, GREY, GRID = "#257de0", "#f47230", "#666666", "#e6e6e6"
@@ -42,9 +43,19 @@ def day(value):
 
 
 # ------------------------------------------------------------------ page parts
-def header(title, text):
-    st.title(title)
-    st.caption(f"{text} All readings are simulated. They do not come from a real electricity meter.")
+def header(title, text, simulated=True):
+    """Load the shared style and draw the banner at the top of a page."""
+    st.html(config.PROJECT_ROOT / "assets" / "style.css")
+    if simulated:
+        text += " All readings are simulated. They do not come from a real electricity meter."
+    with st.container(key="page_header", gap="xsmall"):
+        st.title(title, anchor=False)
+        st.caption(text)
+
+
+def card(name):
+    """A white box. The name must be unique on the page; assets/style.css uses it."""
+    return st.container(border=True, key=f"card_{name}", height="stretch")
 
 
 def household_filter():
@@ -87,14 +98,15 @@ def summary_filters(home, appliances=True):
 
 # ------------------------------------------------------------------ charts
 def show(fig, title, y_title=None, height=340, grid=True):
-    """Draw a chart in the shared style."""
-    st.subheader(title)
+    """Draw a chart in a card, in the shared style."""
     fig.update_layout(height=height, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="white", paper_bgcolor="white",
                       bargap=0.35, barcornerradius=4, hoverlabel=dict(bgcolor="white"), font=dict(color="#191919"),
                       legend=dict(orientation="h", y=-0.2, title=None))
     fig.update_xaxes(showgrid=False, tickfont_color=GREY)
     fig.update_yaxes(showgrid=grid, gridcolor=GRID, zeroline=False, tickfont_color=GREY, title=y_title, title_font_color=GREY)
-    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False}, key=title)
+    with card("chart_" + title.lower().replace(" ", "_")):
+        st.subheader(title, anchor=False)
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False}, key=title)
 
 
 def daily_chart(daily, column, title, unit, colour=BLUE):

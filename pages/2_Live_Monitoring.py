@@ -40,11 +40,11 @@ def live_view():
     row = row.iloc[0]
     st.subheader(row["appliance_name"])
     cols = st.columns(5)
-    cols[0].metric("Voltage", f"{row['voltage']:.1f} V")
-    cols[1].metric("Current", f"{row['current_a']:.3f} A")
-    cols[2].metric("Power", f"{row['power_w']:,.0f} W")
-    cols[3].metric("Energy", f"{row['energy_kwh'] * 1000:,.2f} Wh", help=f"Used in this {row['interval_seconds']}-second reading.")
-    cols[4].metric("Status", row["status"])
+    cols[0].metric("Voltage", f"{row['voltage']:.1f} V", border=True, icon=":material/electric_meter:")
+    cols[1].metric("Current", f"{row['current_a']:.3f} A", border=True, icon=":material/electric_bolt:")
+    cols[2].metric("Power", f"{row['power_w']:,.0f} W", border=True, icon=":material/speed:")
+    cols[3].metric("Energy", f"{row['energy_kwh'] * 1000:,.2f} Wh", help=f"Used in this {row['interval_seconds']}-second reading.", border=True, icon=":material/bolt:")
+    cols[4].metric("Status", row["status"], border=True, icon=":material/power_settings_new:")
 
     recent = ui.load("get_recent_readings", home["household_id"], chosen, hours, cached=False)
     # Leave a break in the line where readings are missing, instead of joining across it.

@@ -14,9 +14,9 @@ ui.header("Alerts", f"{ui.day(start)} to {ui.day(end)}.")
 alerts = ui.load("get_alerts", home["household_id"])
 alerts = alerts[alerts["alert_date"].between(pd.Timestamp(start), pd.Timestamp(end))]
 
-cols = st.columns(3)
+cols = st.container(key="severity_counts").columns(3)
 for col, level in zip(cols, ui.SEVERITY_ICONS):
-    col.metric(f"{ui.SEVERITY_ICONS[level]} {level}", int((alerts["severity"] == level).sum()))
+    col.metric(f"{ui.SEVERITY_ICONS[level]} {level}", int((alerts["severity"] == level).sum()), border=True)
 
 left, right = st.columns(2)
 levels = left.multiselect("Severity", list(ui.SEVERITY_ICONS), placeholder="All severities")
@@ -28,8 +28,10 @@ if names:
 
 if alerts.empty:
     st.success("No alerts for these filters.")
-for a in alerts.itertuples():
-    with st.container(border=True):
+for i, a in enumerate(alerts.itertuples()):
+    if i % 2 == 0:
+        row = st.columns(2)
+    with row[i % 2], ui.card(f"{a.severity.lower()}_{a.Index}"):
         st.markdown(f"{ui.SEVERITY_ICONS[a.severity]} **{a.severity}: {a.appliance_name}, {ui.day(a.alert_date)}** · "
                     f"{TYPES.get(a.alert_type, a.alert_type)}")
         st.write(a.reason)

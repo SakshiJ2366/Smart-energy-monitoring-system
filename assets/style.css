@@ -1,0 +1,37 @@
+/* Dashboard look. Colours and fonts are set in .streamlit/config.toml. */
+[data-testid="stMainBlockContainer"] { max-width: none; padding: 1.5rem 2rem 2rem; }
+[data-testid="stHeader"] { background: transparent; }
+
+/* Banner at the top of every page */
+.st-key-page_header {
+  background: linear-gradient(110deg, #10213d 0%, #1b4f94 65%, #1f6fc9 100%);
+  border-radius: 16px; padding: 1.1rem 1.6rem .9rem; margin-bottom: .25rem;
+}
+.st-key-page_header h1 { color: #fff; font-size: 2rem; padding: 0 0 .7rem; }
+.st-key-page_header [data-testid="stCaptionContainer"],
+.st-key-page_header [data-testid="stCaptionContainer"] p { color: #dce8f8; opacity: 1; }
+
+/* White cards */
+[data-testid="stMetric"], [class*="st-key-card_"] { background: #fff; }
+[class*="st-key-card_"] { box-shadow: 0 2px 8px rgba(16, 33, 61, .06); }
+[class*="st-key-card_"] h3 { font-size: 1.15rem; }
+
+/* Number cards: one colour per position */
+[data-testid="stMetric"] { --accent: #257de0; border-top: 4px solid var(--accent); box-shadow: 0 2px 8px rgba(16, 33, 61, .06); }
+[data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] { --accent: #129a6b; }
+[data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] { --accent: #6a4ce2; }
+[data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] { --accent: #e8702a; }
+[data-testid="stColumn"]:nth-child(5) [data-testid="stMetric"] { --accent: #0e8a9a; }
+[data-testid="stMetric"] [data-testid="stIconMaterial"] { color: var(--accent); }
+.st-key-severity_counts [data-testid="stColumn"]:nth-child(1) [data-testid="stMetric"] { --accent: #d93636; }
+.st-key-severity_counts [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] { --accent: #f08a24; }
+.st-key-severity_counts [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] { --accent: #e3b505; }
+[class*="st-key-card_"] [data-testid="stMetric"] { border-top: 0; box-shadow: none; }
+
+[data-testid="stExpander"] details { background: #fff; }
+
+/* Alert cards: the left edge shows the severity */
+[class*="st-key-card_high"] { border-left: 5px solid #d93636; }
+[class*="st-key-card_medium"] { border-left: 5px solid #f08a24; }
+[class*="st-key-card_low"] { border-left: 5px solid #e3b505; }
+[class*="st-key-card_tip"] { border-left: 5px solid #129a6b; }
