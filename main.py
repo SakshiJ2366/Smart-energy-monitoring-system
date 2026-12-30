@@ -1,68 +1,19 @@
+"""Starts the dashboard.  Run:  streamlit run main.py"""
 import streamlit as st
 
-st.set_page_config(
-    page_title="Smart Energy Monitoring System",
-    layout="wide"
-)
+st.set_page_config(page_title="Smart Energy Monitoring System", page_icon="⚡", layout="wide")
 
-st.title("⚡ Smart Energy Monitoring and Management System")
-st.subheader("Electricity Consumption Dashboard")
+# Streamlit forgets filter choices when the page changes, unless they are set again.
+for key in list(st.session_state):
+    if key.startswith("filter_"):
+        st.session_state[key] = st.session_state[key]
 
-st.write("Enter your electrical details below.")
-
-# Input values
-voltage = st.number_input(
-    "Voltage (V)",
-    min_value=0.0,
-    value=230.0
-)
-
-current = st.number_input(
-    "Current (A)",
-    min_value=0.0,
-    value=2.0
-)
-
-hours = st.number_input(
-    "Daily Usage (Hours)",
-    min_value=0.0,
-    value=5.0
-)
-
-days = st.number_input(
-    "Number of Days",
-    min_value=1,
-    value=30
-)
-
-rate = st.number_input(
-    "Electricity Rate (₹ per unit)",
-    min_value=0.0,
-    value=8.0
-)
-
-# Calculations
-power = voltage * current
-
-daily_energy = (power * hours) / 1000
-
-total_energy = daily_energy * days
-
-bill = total_energy * rate
-
-# Dashboard
-st.header("📊 Energy Monitoring Results")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric("Voltage", f"{voltage:.2f} V")
-    st.metric("Power", f"{power:.2f} W")
-    st.metric("Daily Energy", f"{daily_energy:.2f} kWh")
-
-with col2:
-    st.metric("Current", f"{current:.2f} A")
-    st.metric("Total Energy Consumption", f"{total_energy:.2f} kWh")
-    st.metric("Estimated Electricity Bill", f"₹ {bill:.2f}")
-
-st.success("Electricity bill calculated successfully!")
+st.navigation([
+    st.Page("pages/1_Home_Overview.py", title="Home Overview", icon=":material/home:", default=True),
+    st.Page("pages/2_Live_Monitoring.py", title="Live Monitoring", icon=":material/sensors:"),
+    st.Page("pages/3_Appliance_Analysis.py", title="Appliance Analysis", icon=":material/bar_chart:"),
+    st.Page("pages/4_Electricity_Bill.py", title="Electricity Bill", icon=":material/receipt_long:"),
+    st.Page("pages/5_Alerts.py", title="Alerts", icon=":material/notifications:"),
+    st.Page("pages/6_Energy_Saving_Tips.py", title="Energy-Saving Tips", icon=":material/lightbulb:"),
+    st.Page("pages/7_Bill_Calculator.py", title="Bill Calculator", icon=":material/calculate:"),
+]).run()

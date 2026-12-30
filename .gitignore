@@ -1,0 +1,17 @@
+# Secrets: never commit the real .env
+.env
+
+# Python
+.venv/
+.venv-win/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime logs and ESP32 build output
+logs/
+esp32/wokwi/build/
+
+# Editor and Office lock files
+.vscode/
+~$*

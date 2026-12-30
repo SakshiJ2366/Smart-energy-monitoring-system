@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Smart Energy Monitoring System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potVoltage", "top": -20, "left": -230, "attrs": { "value": "620", "label": "Voltage (simulated)" } },
+    { "type": "wokwi-potentiometer", "id": "potLoad", "top": 120, "left": -230, "attrs": { "value": "512", "label": "Load (simulated)" } },
+    { "type": "wokwi-pushbutton", "id": "btnScenario", "top": 60, "left": 200, "attrs": { "color": "blue", "label": "Next scenario" } },
+    { "type": "wokwi-led", "id": "ledAlert", "top": 130, "left": 220, "attrs": { "color": "red", "label": "Alert" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 210, "left": 150, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "potVoltage:VCC", "esp:3V3", "red", [] ],
+    [ "potVoltage:GND", "esp:GND.1", "black", [] ],
+    [ "potVoltage:SIG", "esp:34", "green", [] ],
+    [ "potLoad:VCC", "esp:3V3", "red", [] ],
+    [ "potLoad:GND", "esp:GND.1", "black", [] ],
+    [ "potLoad:SIG", "esp:35", "orange", [] ],
+    [ "btnScenario:1.l", "esp:18", "blue", [] ],
+    [ "btnScenario:2.l", "esp:GND.2", "black", [] ],
+    [ "esp:2", "r1:1", "red", [] ],
+    [ "r1:2", "ledAlert:A", "red", [] ],
+    [ "ledAlert:C", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

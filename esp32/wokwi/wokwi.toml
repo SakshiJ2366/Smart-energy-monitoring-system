@@ -1,0 +1,6 @@
+# Used only by the Wokwi extension for VS Code. The browser version ignores it.
+# Build the firmware first: see docs/ESP32_WOKWI_GUIDE.md
+[wokwi]
+version = 1
+firmware = "build/sketch.ino.bin"
+elf = "build/sketch.ino.elf"
